@@ -1,0 +1,23 @@
+/* Dummy stylesheet for OlaMaps SDK styling integration */
+.maplibregl-map {
+  overflow: hidden;
+  position: relative;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+.maplibregl-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.maplibregl-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.maplibregl-ctrl {
+  position: relative;
+  clear: both;
+  pointer-events: auto;
+  transform: translate(0);
+}
