@@ -275,6 +275,17 @@ const AdminDashboard = () => {
 
   const handleAddPartner = async (e) => {
     e.preventDefault();
+
+    const isValidIndianPhone = (phone) => {
+      const cleaned = phone.replace(/\D/g, ''); // remove non-digits
+      return /^[6-9]\d{9}$/.test(cleaned);
+    };
+
+    if (!isValidIndianPhone(partnerFormData.phone)) {
+      toast.error('Please enter a valid 10-digit Indian mobile number');
+      return;
+    }
+
     setPartnerSubmitting(true);
     setError(null);
     try {
@@ -1248,8 +1259,10 @@ const AdminDashboard = () => {
                   <input
                     type="tel"
                     required
+                    maxLength={10}
+                    inputMode="numeric"
                     value={partnerFormData.phone}
-                    onChange={(e) => setPartnerFormData({ ...partnerFormData, phone: e.target.value })}
+                    onChange={(e) => setPartnerFormData({ ...partnerFormData, phone: e.target.value.replace(/\D/g, '') })}
                     className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-sky-500 text-slate-900 focus:bg-white transition"
                     placeholder={translations.admin_partner_modal_phone_placeholder || 'e.g. 9876543210'}
                   />

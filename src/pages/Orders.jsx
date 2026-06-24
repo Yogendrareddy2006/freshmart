@@ -91,8 +91,17 @@ const Orders = () => {
     }
   };
 
+  const isValidIndianPhone = (phone) => {
+    const cleaned = phone.replace(/\D/g, ''); // remove non-digits
+    return /^[6-9]\d{9}$/.test(cleaned);
+  };
+
   const fetchOrders = async (e) => {
     e.preventDefault();
+    if (!isValidIndianPhone(phone)) {
+      toast.error('Please enter a valid 10-digit Indian mobile number');
+      return;
+    }
     performFetchOrders(phone);
   };
 
@@ -144,8 +153,10 @@ const Orders = () => {
             <div>
               <input
                 type="tel"
+                maxLength={10}
+                inputMode="numeric"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                 placeholder={translations.phoneNumberPlaceholder}
                 required
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-900 focus:bg-white transition"

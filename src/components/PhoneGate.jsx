@@ -17,11 +17,16 @@ const PhoneGate = ({ children }) => {
     setLoading(false);
   }, []);
 
+  const isValidIndianPhone = (phone) => {
+    const cleaned = phone.replace(/\D/g, ''); // remove non-digits
+    return /^[6-9]\d{9}$/.test(cleaned);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const cleanPhone = phone.trim();
-    if (!/^\d{10}$/.test(cleanPhone)) {
-      toast.error('Please enter a valid 10-digit mobile number');
+    if (!isValidIndianPhone(cleanPhone)) {
+      toast.error('Please enter a valid 10-digit Indian mobile number');
       return;
     }
 
@@ -113,6 +118,7 @@ const PhoneGate = ({ children }) => {
               type="tel"
               required
               maxLength={10}
+              inputMode="numeric"
               value={phone}
               onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
               placeholder="Enter your 10-digit mobile number"

@@ -139,9 +139,20 @@ const Checkout = () => {
     );
   }
 
+  const isValidIndianPhone = (phone) => {
+    const cleaned = phone.replace(/\D/g, ''); // remove non-digits
+    return /^[6-9]\d{9}$/.test(cleaned);
+  };
+
   const handlePlaceOrder = async (e) => {
     console.log('cartItems:', cartItems, 'totalPrice:', totalPrice);
     e.preventDefault();
+
+    if (!isValidIndianPhone(phone)) {
+      toast.error('Please enter a valid 10-digit Indian mobile number');
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
@@ -328,8 +339,10 @@ const Checkout = () => {
                   <input
                     type="tel"
                     required
+                    maxLength={10}
+                    inputMode="numeric"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                     placeholder={translations.phonePlaceholder}
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-sky-500"
                   />

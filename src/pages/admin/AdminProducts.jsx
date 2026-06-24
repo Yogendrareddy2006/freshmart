@@ -873,9 +873,24 @@ const AdminProducts = () => {
                         type="button"
                         onClick={handleAutoTranslate}
                         disabled={translating}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-[10px] font-semibold text-sky-700 transition duration-150 active:scale-[0.98] disabled:opacity-50 animate-in fade-in slide-in-from-top-1 duration-200"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-xs font-semibold text-sky-700 transition duration-150 active:scale-[0.98] disabled:opacity-50 animate-in fade-in slide-in-from-top-1 duration-200 shadow-sm hover:shadow"
                       >
-                        translating ? (translations.admin_prod_modal_translating || 'Translating...') : (translations.admin_prod_modal_auto_translate || 'Auto Translate')
+                        {translating ? (
+                          <>
+                            <svg className="animate-spin h-3.5 w-3.5 text-sky-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span>{translations.admin_prod_modal_translating || 'Translating...'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-3.5 h-3.5">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 006-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138A14.25 14.25 0 0010.5 9.75M3 11.25a22.378 22.378 0 015.65-1.898" />
+                            </svg>
+                            <span>{translations.admin_prod_modal_auto_translate || 'Auto Translate'}</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   )}
@@ -942,14 +957,14 @@ const AdminProducts = () => {
                       onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                       className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-700 focus:bg-white transition"
                     >
-                      <option value="packaged">Packaged</option>
-                      <option value="loose">Loose</option>
+                      <option value="packaged">{translations.admin_prod_modal_type_packaged || 'Packaged'}</option>
+                      <option value="loose">{translations.admin_prod_modal_type_loose || 'Loose'}</option>
                     </select>
                   </div>
 
                   {/* Product Image */}
                   <div className="col-span-2 space-y-2">
-                    <label className="block text-xs font-semibold text-slate-700">Product Image</label>
+                    <label className="block text-xs font-semibold text-slate-700">{translations.admin_prod_modal_image || 'Product Image'}</label>
                     
                     {/* Preview container */}
                     {formData.image_url && (
@@ -980,15 +995,15 @@ const AdminProducts = () => {
                         {uploadingImage ? (
                           <div className="flex flex-col items-center gap-1.5 py-1">
                             <span className="h-5 w-5 animate-spin rounded-full border-2 border-sky-600 border-t-transparent"></span>
-                            <span className="text-[10px] font-semibold text-sky-700">Uploading and compressing...</span>
+                            <span className="text-[10px] font-semibold text-sky-700">{translations.admin_prod_modal_uploading_compressing || 'Uploading and compressing...'}</span>
                           </div>
                         ) : (
                           <div className="flex flex-col items-center text-center">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-6 h-6 text-slate-400 mb-0.5">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
                             </svg>
-                            <span className="text-xs font-semibold text-slate-700">Click to upload image</span>
-                            <span className="text-[10px] text-slate-500">PNG, JPG, GIF (Compressed if &gt; 500KB)</span>
+                            <span className="text-xs font-semibold text-slate-700">{translations.admin_prod_modal_click_upload || 'Click to upload image'}</span>
+                            <span className="text-[10px] text-slate-500">{translations.admin_prod_modal_upload_formats || 'PNG, JPG, GIF (Compressed if > 500KB)'}</span>
                           </div>
                         )}
                         <input 
@@ -1008,7 +1023,7 @@ const AdminProducts = () => {
                           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-2.5 h-2.5 transition-transform group-open:rotate-90">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                           </svg>
-                          Or paste URL instead
+                          {translations.admin_prod_modal_or_paste_url || 'Or paste URL instead'}
                         </summary>
                         <div className="mt-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
                           <input
@@ -1016,7 +1031,7 @@ const AdminProducts = () => {
                             value={formData.image_url || ''}
                             onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
                             className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-900 focus:bg-white transition"
-                            placeholder="Paste external image URL here (e.g. https://example.com/image.jpg)"
+                            placeholder={translations.admin_prod_modal_paste_url_placeholder || 'Paste external image URL here (e.g. https://example.com/image.jpg)'}
                           />
                         </div>
                       </details>
@@ -1044,7 +1059,11 @@ const AdminProducts = () => {
                             onChange={() => setFormData({ ...formData, status: statusOption })}
                             className="sr-only"
                           />
-                          {statusOption.replace('_', ' ')}
+                          {statusOption === 'in_stock'
+                            ? (translations.admin_prod_modal_status_in_stock || 'In Stock')
+                            : statusOption === 'out_of_stock'
+                            ? (translations.admin_prod_modal_status_out_of_stock || 'Out of Stock')
+                            : (translations.admin_prod_modal_status_hidden || 'Hidden')}
                         </label>
                       ))}
                     </div>
